@@ -1,0 +1,9 @@
+O Busuni é um projeto desenvolvido para solucionar a instabilidade dos horários do transporte público em Lorena, problema que afeta diretamente a rotina de estudantes, especialmente os da EEL. A irregularidade dos ônibus — que atrasam ou passam antes do previsto — gera perda de tempo, atrasos acadêmicos e custos adicionais com alternativas de transporte.
+
+A solução proposta consiste em um sistema de rastreamento em tempo real, formado por um aplicativo e dispositivos eletrônicos de baixo custo instalados nos ônibus. Esses dispositivos utilizam um microcontrolador Arduino para integrar e gerenciar os componentes, coletando e transmitindo dados de localização continuamente.
+
+O circuito elétrico é composto por três módulos principais: um Arduino Uno SMD, responsável pelo controle do sistema; um módulo GPS (GY-NEO6MV2), que capta os dados de localização via satélite; e um módulo GSM (SIM800L), que realiza a transmissão dessas informações para a internet. O GPS se comunica com o Arduino por meio de comunicação serial (TX/RX), enviando coordenadas geográficas. O módulo GSM também utiliza comunicação serial para receber esses dados e transmiti-los via rede móvel.
+
+A alimentação do circuito é um ponto crítico: o Arduino pode ser alimentado por uma fonte de 5V, enquanto o módulo GSM exige uma fonte estável de aproximadamente 3,7V a 4,2V, com capacidade de fornecer picos de corrente mais elevados. Por isso, é necessário o uso de reguladores de tensão ou fontes dedicadas para garantir o funcionamento adequado e evitar instabilidades. Todos os componentes compartilham um terra comum (GND), garantindo referência elétrica única no sistema.
+
+Os dados coletados são enviados para um servidor e disponibilizados no aplicativo, onde os usuários podem visualizar, em tempo real, a localização dos ônibus. Com isso, o Busuni reduz a incerteza, otimiza o tempo de deslocamento e melhora significativamente a experiência dos usuários do transporte público.
